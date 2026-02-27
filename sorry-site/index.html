@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For Roro</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial;
+    direction:rtl;
+    overflow:hidden;
+    background:#ffb6c1;
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    color:#ff69b4;
+    animation: float 18s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes float{
+    0%{ transform: translateY(100vh); }
+    100%{ transform: translateY(-10vh); }
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:380px;
+    text-align:center;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    max-height:80vh;
+    overflow:auto;
+}
+
+#message{
+    color:#ff69b4;
+    margin-top:20px;
+    line-height:1.9;
+}
+
+.word{
+    opacity:0;
+    transition:opacity 0.6s ease;
+}
+
+.word.show{
+    opacity:1;
+}
+
+#videoSection{
+    display:none;
+    margin-top:20px;
+}
+
+#videoSection h3{
+    color:#ff69b4;
+}
+
+video{
+    width:100%;
+    border-radius:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="box" id="loginBox">
+    <h3>Enter Password</h3>
+    <input type="password" id="password">
+    <br><br>
+    <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div class="box" id="contentBox" style="display:none;">
+    <div id="message"></div>
+
+    <div id="videoSection">
+        <h3>الأغنية دي ليكي 🎶</h3>
+        <video controls>
+            <source src="song.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو
+        </video>
+    </div>
+</div>
+
+<script>
+for(let i=0;i<170;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.animationDuration=(15+Math.random()*10)+"s";
+    heart.style.fontSize=(12+Math.random()*18)+"px";
+    document.getElementById("hearts").appendChild(heart);
+}
+
+let correctPassword="فسدقه";
+
+let text=`ازيك يا ثكره عامله ايه انا عارف ان انتي زعلانه مني أوي أوي بسبب اللي حصل امبارح بس انا هقولك الكلام ده ويا رب يحصلي اي حاجه تأذيني لو بكدب عليكي في كلمه بصي في الأول خالص لما انتي قولتيلي هيما ده مش عارف ايه إتم أو حاجه زي كدا مجاش ف بالي أن هو ضايقك بس فكرت أن هو علشان عايزاه يطلع ف انتي قولتيلي ساعتها افتح ف فتحت بعدين سمعت بيقول انا جاهل يا روري ومش عارف ايه ف مكونتش فاهم الصراحه فيه ايه ف سمعت منه اللي حصل وسمحت منك ف الكلام دايقني علشان هو واحد كبير في السن بس منسون وبيهق ومفيش راجل ايا كان يرد بنفس الطريقه علي بنت ف انا بصراحه اتضايقتلك اوي اوي بجد ومطيقش حد يقربلك أو يهق عليكي انا ف الأول قولتله كلام علشان احسسه أن هو كبير سننا فقط ومش كبير عقل وكنت عايز أفهمه أن دي مش رجوله اللي عملها بس ضميري مرتاحش برضوا كنت عايز اخد حقك برضوا واهق عليه وعلشان كدا قولتله انت واحد عندك ٣٧يعني المفروض تميز بين الهزار العادي والهزار اللي يزعل ف لقيته مش ف دماغه ف قولتله ساعتها نهايه الحوار متهزرش معاها ولا تقول اسمها ولا تهق علشان انا ممكن اهق عليك دلوقتي واعرفك أن مفيش اسهل من الهق ف قالي تهق عليا انا ف قولتله اه ف قال انا محترم ومش عارف ايه ف قولتله انا كمان محترم اكتر منك بس حبيت اعرفك بس أن ممكن اقل منك راح قالي بقا يسطا انت متضايق كدا ليه لو هي جماعتك يسطا مكونتش دخلتها معانا انا اول ما سمعت الكلمه دي اتعصبت ومعرفتش افكر ف شتمته وطلعته ف انا وأقسم بالله وأقسم بالله الهي اموووت يا رب لو بكدب انا مجاش في بالي أن أقوله دي اختي وأقسم بالله انا مجاش في بالي يا روري انا اتشرف بيكي انك تبقي اختي واتشرف بيكي قدام الناس كلها انا لو مكونتيش ليكي غلاوه عليا مكونتش اتكلمت معاه ولا اي حاجه بعدين انا عرفت غلطي والله وخليت ويجا يقوله وانا والله والله والله مكانش في دماغي أن ممكن يفكر ب طريقه مش حلوه انا كل اللي في دماغي أن عايز اعرفه أن انتي تخصيني بس مش اكتر ف علشان كدا مجاش في بالي علشان لما يفكر أن انتي جماعتي يعني كدا تخصيني برضوا ويعرف أن لو جه عليكي أهين اللي جابه والله انا وأقسم بالله وأقسم بالله ملحقتش افكر ساعتها انا لقيت نفسي متعصب وشتمته وخرجته علشان بجد هو مال أمه هو انتي جماعتي أو اختي بس والله والله والله كمان مره انا مجاش في بالي انا كل اللي كان في دماغي ان اخد حقك منه علشان اللي يزعلك كأنه يزعلني انا مكونتش اعرف انك هتزعلي مني وتقوليلي كدا انا والله من ساعه الموضوع لحد دلوقتي انا قلبي واجعني ومعرفتش انام وعامل افكر حقك عليا والله حقك عليا مكونتش اعرف بجد والله يا روري بالله عليكي متزعليش مني وانتي عارفه يا روري انا اكتر واحد ممكن اتضايق علي حد يخصني وبغير اوي علي اي حد يقرب من حد انا بحبه وبعزه اوي بس انتي ب كلامك ده حسستيني أن انا غلط في كل حااجه`;
+
+let words=text.split(" ");
+let i=0;
+
+function checkPassword(){
+    let entered=document.getElementById("password").value;
+    if(entered===correctPassword){
+        document.getElementById("loginBox").style.display="none";
+        document.getElementById("contentBox").style.display="block";
+        prepareText();
+        showWords();
+    }else{
+        alert("Wrong Password");
+    }
+}
+
+function prepareText(){
+    let container=document.getElementById("message");
+    container.innerHTML="";
+    words.forEach(word=>{
+        let span=document.createElement("span");
+        span.textContent=word+" ";
+        span.classList.add("word");
+        container.appendChild(span);
+    });
+}
+
+function showWords(){
+    let allWords=document.querySelectorAll(".word");
+    if(i<allWords.length){
+        allWords[i].classList.add("show");
+        i++;
+        setTimeout(showWords,200);
+    }else{
+        document.getElementById("videoSection").style.display="block";
+    }
+}
+</script>
+
+</body>
+</html>
